@@ -55,9 +55,8 @@ joined as (
         s.sku,
         s.sales_date,
         coalesce(f.net_qty, 0) as net_qty_raw,
-        inv.sku is not null as is_low_stock,  -- presence-only join; inv qty columns intentionally not carried
-        -- launch/settling period: no imputation here (see below)
-        s.sales_date < date_add(b.first_sale_date, interval {{ var('launch_weeks', 8) }} * 7 day)
+        inv.sku is not null as is_low_stock,  
+        s.sales_date < date_add(b.first_sale_date, interval {{ var('launch_weeks', 12) }} * 7 day)
             as in_launch_window
     from spine s
     join sku_bounds b on b.sku = s.sku

@@ -31,7 +31,7 @@ complete_weeks as (
 -- launch-week spikes get imputed forward by fct_daily_sku_sales's trailing-avg
 -- rule, producing a fake elevated plateau that drift-based models (ARIMA, Kalman)
 -- read as a downward trend. Cap at input_winsor_multiple × the SKU's own
--- ceiling = input_winsor_multiple × MEDIAN of the weeks after
+-- ceiling = input_winsor_multiple × 75% band of the weeks after
 -- winsor_ref_exclude_weeks (2). The exclusion is short on purpose so even young
 -- SKUs get a ceiling (a launch_weeks-long exclusion would leave <12-week SKUs
 -- uncapped); safe at 2 because imputation is off during launch_weeks in
